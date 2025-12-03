@@ -7,3 +7,16 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+
+Challenge.create!(
+  title: "Find Waldo at the Beach",
+  description: "Waldo is hiding somewhere at the beach ...",
+  image_url: "/images/challenges/waldo_beach.jpg",
+  waldo_x: 350,  # Actual position of Waldo in the image
+  waldo_y: 420,  # (these are pre-determined when you analyze the image)
+  tolerance: 50
+)
+
+User.create!(username: "Hunter1")
+User.create!(username: "Hunter2")
