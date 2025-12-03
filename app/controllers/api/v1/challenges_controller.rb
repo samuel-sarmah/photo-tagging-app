@@ -12,10 +12,6 @@ class Api::V1::ChallengesController < ApplicationController
 
   private
 
-  def challenge_params
-    params.permit(:title, :description, :image_url)
-  end
-
   def set_challenge
     @challenge = Challenge.find(params[:id])
   end
