@@ -1,4 +1,15 @@
 Rails.application.routes.draw do
+  get "attempts/create"
+  namespace :api do
+    namespace :v1 do
+      get "challenges/index"
+      get "challenges/show"
+      get "challenges/index"
+      get "challenges/create"
+      get "challenges/show"
+      get "challenges/destroy"
+    end
+  end
   root "homepage#index"
   get "homepage/index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
