@@ -1,4 +1,6 @@
 class Api::V1::AttemptsController < ApplicationController
+  skip_before_action :verify_authenticity_token
+
   def create
     challenge = Challenge.find(params[:challenge_id])
 
@@ -19,7 +21,7 @@ class Api::V1::AttemptsController < ApplicationController
       click_x: click_x,
       click_y: click_y,
       is_correct: is_correct,
-      timetaken: params[:time_taken].to_i
+      time_taken: params[:time_taken].to_i
     )
 
     # Return JSON response
