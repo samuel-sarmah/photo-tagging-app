@@ -1,17 +1,13 @@
 Rails.application.routes.draw do
-  get "attempts/create"
-  namespace :api do
-    namespace :v1 do
-      get "challenges/index"
-      get "challenges/show"
-      get "challenges/index"
-      get "challenges/create"
-      get "challenges/show"
-      get "challenges/destroy"
-    end
-  end
   root "homepage#index"
   get "homepage/index"
+  namespace :api do
+    namespace :v1 do
+      resources :challenges, only: [ :index, :show ] do
+        resources :attempts, only: [ :create ]
+      end
+    end
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
