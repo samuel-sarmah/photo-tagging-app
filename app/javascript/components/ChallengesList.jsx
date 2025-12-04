@@ -3,7 +3,8 @@ import { Link, useNavigate } from "react-router-dom"
 
 const ChallengesList = () => {
     const navigate = useNavigate();
-    const [challenges, setChallenges] = useState([])
+    const [challenges, setChallenges] = useState([]);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const url = "/api/v1/challenges/";
@@ -14,8 +15,14 @@ const ChallengesList = () => {
                 }
                 throw new Error("Network Response was not OK.");
             })
-            .then((response) => setChallenges(response))
-            .catch(() => navigate("/"))
+            .then((response) => {
+                setChallenges(response);
+                setLoading(false);
+            })
+            .catch(() => {
+                setLoading(false);
+                navigate("/");
+            });
     }, []);
 
     const allChallenges = challenges.map((challenge, index) => (
@@ -44,6 +51,14 @@ const ChallengesList = () => {
         </div>
     );
 
+    const loadingSpinner = (
+        <div className="vw-100 vh-50 d-flex align-items-center justify-content-center">
+            <div className="spinner-border text-primary" role="status">
+                <span className="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    );
+
     return (
         <>
             <section className="jumbotron jumbotron-fluid text-center">
@@ -64,7 +79,7 @@ const ChallengesList = () => {
                         </Link>                        
                     </div>
                     <div className="row">
-                        {challenges.length > 0 ? allChallenges : noChallenge}
+                        {loading ? loadingSpinner : challenges.length > 0 ? allChallenges : noChallenge}
                     </div>                    
                 </main>                
             </div>
