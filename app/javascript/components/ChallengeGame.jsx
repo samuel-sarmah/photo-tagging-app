@@ -29,7 +29,7 @@ const ChallengeGame = () => {
         let intervalId;
 
         if (isPlaying) {
-            // setInterval runs thi function 10ms
+            // setInterval runs this function 10ms
             intervalId = setInterval(() => {
                 setTimer(prev => prev + 10);
             }, 10)

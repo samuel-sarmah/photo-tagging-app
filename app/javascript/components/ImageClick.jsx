@@ -27,8 +27,8 @@ function ImageClick({ imageUrl, onImageClick }) {
                         style={{ 
                             maxWidth: '100%',
                             maxHeight: '80vh',
-                            cursor: 'pointer', 
-                            border: '1px solid black'}}
+                            cursor: 'crosshair'
+                        }}
                     />
                 </div>
             <section />
