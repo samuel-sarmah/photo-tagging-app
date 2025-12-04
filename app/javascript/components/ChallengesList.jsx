@@ -58,12 +58,14 @@ const ChallengesList = () => {
             </section>
             <div className="py-5">
                 <main className="container">
+                    <div className="text-end mb3">
+                        <Link to="/" className="btn custom-button">
+                            Home
+                        </Link>                        
+                    </div>
                     <div className="row">
                         {challenges.length > 0 ? allChallenges : noChallenge}
-                    </div>
-                    <Link to="/" className="btn btn-link">
-                        Home
-                    </Link>
+                    </div>                    
                 </main>                
             </div>
         </>
