@@ -4,7 +4,7 @@ class Api::V1::LeaderboardController < ApplicationController
     leaderboard = Attempt
                   .where(is_correct: true)
                   .joins(:user)
-                  .group(:user_id)
+                  .group(:user_id, "users.username")
                   .select("users.username, MIN(attempts.time_taken) as best_time, COUNT(*) as wins")
                   .order("best_time ASC")
 
