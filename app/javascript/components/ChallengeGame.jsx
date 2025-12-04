@@ -50,16 +50,16 @@ const ChallengeGame = () => {
                     click_y: y,
                     time_taken: timer // Send the current timer value
                 }
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.is_correct) {
-                    setIsPlaying(false);  // Stop timer!
-                    setResult("success");
-                } else {
-                    setResult("miss");
-                }
-            })
+            })            
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.is_correct) {
+                setIsPlaying(false);  // Stop timer!
+                setResult("success");
+            } else {
+                setResult("miss");
+            }
         })
     }
 
