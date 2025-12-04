@@ -66,19 +66,84 @@ const ChallengeGame = () => {
     
 
     return (
-        <>
-            <ImageClick
-                imageUrl={challenge.image_url}
-                onImageClick={handleImageClick}
-            />
-        </>
+        <div className="container py-4">
+            {!isPlaying ? (
+                // Pre-game: blurred image with overlay
+                <div style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
+                    <img 
+                        src={challenge.image_url} 
+                        alt={challenge.title}
+                        style={{ 
+                            filter: 'blur(20px)', 
+                            maxWidth: '100%',
+                            maxHeight: '80vh',
+                            objectFit: 'contain'
+                        }}
+                    />
+                    <div style={{ 
+                        position: 'absolute', 
+                        top: '50%', 
+                        left: '50%', 
+                        transform: 'translate(-50%, -50%)',
+                        textAlign: 'center',
+                        background: 'rgba(255, 255, 255, 0.95)',
+                        padding: '2rem 3rem',
+                        borderRadius: '1rem',
+                        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
+                    }}>
+                        <h2 className="mb-3">{challenge.title}</h2>
+                        <p className="text-muted mb-4">{challenge.description}</p>
+                        <button 
+                            onClick={() => setIsPlaying(true)} 
+                            className="btn btn-primary btn-lg"
+                        >
+                            Start Challenge
+                        </button>
+                    </div>
+                </div>
+            ) : (
+                // Game screen - timer running, image clickable
+                <>
+                    <div className="text-center mb-3">
+                        <div className="timer h3">{formatTime(timer)}</div>
+                        {result === "miss" && (
+                            <div className="alert alert-warning mt-2">
+                                Not quite! Keep looking for Waldo...
+                            </div>
+                        )}
+                    </div>
+                    <div className="d-flex justify-content-center">
+                        <ImageClick
+                            imageUrl={challenge.image_url}
+                            onImageClick={handleImageClick}
+                        />
+                    </div>
+                    {result === "success" && (
+                        <div className="text-center mt-4">
+                            <div className="alert alert-success">
+                                🎉 You found Waldo! Time: {formatTime(timer)}
+                            </div>
+                            <Link to="/challenges" className="btn btn-primary">
+                                Try Another Challenge
+                            </Link>
+                        </div>
+                    )}
+                </>
+            )}
+        </div>
     )
 }
 
-// const formatTime = (timer) => {
-//     const minutes = Math.floor(timer / 60000).toString().padStart(2, "0");
-//     const seconds = Math.floor((timer / 1000) % 60).toString().padStart(2, "0");
-//     const milliseconds = (timer % 1000).toString().padStart(3, "0")
-// }
+const formatTime = (timer) => {
+    const minutes = Math.floor(timer / 60000).toString().padStart(2, "0");
+    const seconds = Math.floor((timer / 1000) % 60).toString().padStart(2, "0");
+    const milliseconds = (timer % 1000).toString().padStart(3, "0");
+
+    return (
+        <div>
+           <div>{minutes} : <span>{seconds}</span> : <span>{milliseconds}</span> </div>
+        </div>
+    )
+}
 
 export default ChallengeGame;
