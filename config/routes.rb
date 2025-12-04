@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   get "homepage/index"
   namespace :api do
     namespace :v1 do
+      get "leaderboard", to: "leaderboard#index"
       resources :challenges, only: [ :index, :show ] do
         resources :attempts, only: [ :create ]
       end
