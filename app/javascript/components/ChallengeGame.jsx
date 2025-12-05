@@ -8,7 +8,9 @@ const ChallengeGame = () => {
     const [challenge, setChallenge] = useState({});
     const [timer, setTimer] = useState(0);
     const [result, setResult] = useState(null);
-    const [username, setUsername] = useState("");
+    const [username, setUsername] = useState(() => {
+        return localStorage.getItem('waldoUsername') || '';
+    });
     const [usernameError, setUsernameError] = useState("");
     const [isPlaying, setIsPlaying] = useState(false);
 
@@ -73,6 +75,7 @@ const ChallengeGame = () => {
             return;
         }
         setUsernameError("");
+        localStorage.setItem('waldoUsername', username.trim());
         setIsPlaying(true);
     }
 
