@@ -14,33 +14,33 @@ challenges = [
     title: "Find Waldo at the Beach",
     description: "Waldo is hiding somewhere at the beach ...",
     image_url: "/images/waldo_beach.jpg",
-    waldo_x: 350,  # Actual position of Waldo in the image
-    waldo_y: 420,  # (these are pre-determined when you analyze the image)
-    tolerance: 50
+    waldo_x: 1757,  # Actual position of Waldo in the image
+    waldo_y: 1101,  # (these are pre-determined when you analyze the image)
+    tolerance: 100  # 100px radius makes it easier
   },
   {
     title: "Find Waldo at the Castle",
     description: "Waldo is exploring the castle grounds...",
     image_url: "/images/waldo_castle.jpeg",
-    waldo_x: 100,  # Actual position of Waldo in the image
-    waldo_y: 100,  # (these are pre-determined when you analyze the image)
-    tolerance: 50
+    waldo_x: 1584,  # TODO: Find actual Waldo position
+    waldo_y: 736,  # TODO: Find actual Waldo position
+    tolerance: 100
   },
   {
     title: "Find Waldo in the Crowd",
     description: "Waldo is lost in a sea of people...",
     image_url: "/images/waldo_crowd.jpg",
-    waldo_x: 100,  # Actual position of Waldo in the image
-    waldo_y: 100,  # (these are pre-determined when you analyze the image)
-    tolerance: 50
+    waldo_x: 436,  # TODO: Find actual Waldo position
+    waldo_y: 202,  # TODO: Find actual Waldo position
+    tolerance: 100
   },
   {
     title: "Find Waldo somewhere",
     description: "Where in the world is Waldo?",
     image_url: "/images/waldo_somewhere.jpg",
-    waldo_x: 100,  # Actual position of Waldo in the image
-    waldo_y: 100,  # (these are pre-determined when you analyze the image)
-    tolerance: 50
+    waldo_x: 88,  # TODO: Find actual Waldo position
+    waldo_y: 539,  # TODO: Find actual Waldo position
+    tolerance: 100
   }
 ]
 
