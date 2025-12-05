@@ -10,7 +10,6 @@ const ChallengeGame = () => {
     const [result, setResult] = useState(null);
     const [username, setUsername] = useState("");
     const [usernameError, setUsernameError] = useState("");
-    const [showModal, setShowModal] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
 
     useEffect(() => {
@@ -154,6 +153,9 @@ const ChallengeGame = () => {
                         <div className="text-center mt-4">
                             <Link to="/challenges" className="btn btn-primary me-2">
                                 Try Another Challenge
+                            </Link>
+                            <Link to="/leaderboard" className="btn btn-success me-2">
+                                 Leaderboard
                             </Link>
                             <Link to="/" className="btn btn-outline-secondary">
                                 Home

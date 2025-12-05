@@ -22,8 +22,11 @@ export default function Home() {
                     for the moon and keep your eyes peeled for <b>Waldo!</b>
                 </p>
                 <hr className="my-4" />
-                <Link to="/challenges" className="btn btn-lg custom-button">
+                <Link to="/challenges" className="btn btn-lg custom-button me-3">
                     Start Game
+                </Link>
+                <Link to="/leaderboard" className="btn btn-lg btn-outline-light">
+                    🏆 Leaderboard
                 </Link>
             </div>
         </div>
