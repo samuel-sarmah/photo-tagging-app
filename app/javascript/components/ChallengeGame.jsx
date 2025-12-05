@@ -108,17 +108,17 @@ const ChallengeGame = () => {
             ) : (
                 // Game screen - timer running or won
                 <>
-                    <div className="text-center mb-3">
-                        <div className="timer h3">{formatTime(timer)}</div>
+                    <div className="d-flex justify-content-center align-items-center mb-3" style={{ minHeight: '50px' }}>
+                        <div className="timer h3 mb-0 me-3">{formatTime(timer)}</div>
                         {result === "miss" && (
-                            <div className="alert alert-warning mt-2">
-                                Not quite! Keep looking for Waldo...
-                            </div>
+                            <span className="badge bg-warning text-dark fs-6">
+                                Not quite! Keep looking...
+                            </span>
                         )}
                         {result === "success" && (
-                            <div className="alert alert-success mt-2">
-                               You found Waldo!
-                            </div>
+                            <span className="badge bg-success fs-6">
+                                 You found Waldo!
+                            </span>
                         )}
                     </div>
                     <div className="d-flex justify-content-center">
