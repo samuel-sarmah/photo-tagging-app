@@ -45,11 +45,10 @@ const ChallengeGame = () => {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                attempt: {
-                    click_x: x,
-                    click_y: y,
-                    time_taken: timer // Send the current timer value
-                }
+                click_x: x,
+                click_y: y,
+                time_taken: timer,
+                username: "anonymous"  // Temporary until we add modal
             })            
         })
         .then(res => res.json())
@@ -59,15 +58,20 @@ const ChallengeGame = () => {
                 setResult("success");
             } else {
                 setResult("miss");
+                // Clear miss message after 1.5 seconds so user can try again
+                setTimeout(() => setResult(null), 1500);
             }
         })
+        .catch(err => {
+            console.error("Error checking attempt:", err);
+        });
     }
 
     
 
     return (
         <div className="container py-4">
-            {!isPlaying ? (
+            {!isPlaying && result !== "success" ? (
                 // Pre-game: blurred image with overlay
                 <div style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
                     <img 
@@ -102,13 +106,18 @@ const ChallengeGame = () => {
                     </div>
                 </div>
             ) : (
-                // Game screen - timer running, image clickable
+                // Game screen - timer running or won
                 <>
                     <div className="text-center mb-3">
                         <div className="timer h3">{formatTime(timer)}</div>
                         {result === "miss" && (
                             <div className="alert alert-warning mt-2">
                                 Not quite! Keep looking for Waldo...
+                            </div>
+                        )}
+                        {result === "success" && (
+                            <div className="alert alert-success mt-2">
+                               You found Waldo!
                             </div>
                         )}
                     </div>
@@ -120,11 +129,11 @@ const ChallengeGame = () => {
                     </div>
                     {result === "success" && (
                         <div className="text-center mt-4">
-                            <div className="alert alert-success">
-                                🎉 You found Waldo! Time: {formatTime(timer)}
-                            </div>
-                            <Link to="/challenges" className="btn btn-primary">
+                            <Link to="/challenges" className="btn btn-primary me-2">
                                 Try Another Challenge
+                            </Link>
+                            <Link to="/" className="btn btn-outline-secondary">
+                                Home
                             </Link>
                         </div>
                     )}
