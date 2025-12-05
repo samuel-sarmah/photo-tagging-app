@@ -63,7 +63,7 @@ const ChallengesList = () => {
         <>
             <section className="jumbotron jumbotron-fluid text-center">
                 <div className="container py-5">
-                    <h1 className="display-4">Waldo on Journey Around The World</h1>
+                    <h1 className="display-4">Waldo on A Journey Around The World</h1>
                     <p className="lead text-muted">
                         Here's a couple of places where our notorious and famous Waldo has been spotted. 
                         Just like you may have already discovered, he's hiding somewhere in plain sight, 
