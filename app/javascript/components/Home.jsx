@@ -26,7 +26,7 @@ export default function Home() {
                     Start Game
                 </Link>
                 <Link to="/leaderboard" className="btn btn-lg btn-outline-light">
-                    🏆 Leaderboard
+                     Leaderboard
                 </Link>
             </div>
         </div>

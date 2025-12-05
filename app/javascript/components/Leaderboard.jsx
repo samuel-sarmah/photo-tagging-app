@@ -31,16 +31,16 @@ const Leaderboard = () => {
     };
 
     const getMedal = (index) => {
-        if (index === 0) return "🥇";
-        if (index === 1) return "🥈";
-        if (index === 2) return "🥉";
+        if (index === 0) return "Gold";
+        if (index === 1) return "Silver";
+        if (index === 2) return "Bronze";
         return `#${index + 1}`;
     };
 
     return (
         <div className="container py-5">
             <div className="text-center mb-5">
-                <h1 className="display-4">🏆 Leaderboard</h1>
+                <h1 className="display-4">Leaderboard</h1>
                 <p className="lead text-muted">Top Waldo hunters ranked by wins and best times</p>
             </div>
 
