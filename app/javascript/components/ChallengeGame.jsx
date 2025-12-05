@@ -9,7 +9,8 @@ const ChallengeGame = () => {
     const [timer, setTimer] = useState(0);
     const [result, setResult] = useState(null);
     const [username, setUsername] = useState("");
-    const [showModal, setShowModal] = useState(false)
+    const [usernameError, setUsernameError] = useState("");
+    const [showModal, setShowModal] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
 
     useEffect(() => {
@@ -48,7 +49,7 @@ const ChallengeGame = () => {
                 click_x: x,
                 click_y: y,
                 time_taken: timer,
-                username: "anonymous"  // Temporary until we add modal
+                username: username  
             })            
         })
         .then(res => res.json())
@@ -65,6 +66,15 @@ const ChallengeGame = () => {
         .catch(err => {
             console.error("Error checking attempt:", err);
         });
+    }
+
+    const handleStart = () => {
+        if (username.trim().length < 3) {
+            setUsernameError("Username must be at least 3 characters");
+            return;
+        }
+        setUsernameError("");
+        setIsPlaying(true);
     }
 
     
@@ -97,8 +107,21 @@ const ChallengeGame = () => {
                     }}>
                         <h2 className="mb-3">{challenge.title}</h2>
                         <p className="text-muted mb-4">{challenge.description}</p>
+
+                        <div className="mb-3">
+                            <input 
+                                type="text" 
+                                placeholder="Enter your name" 
+                                value={username} 
+                                className={`form-control ${usernameError ? 'is-invalid' : ''}`} 
+                                onChange={(e) => setUsername(e.target.value)}
+                             />
+                             {usernameError && (
+                                <div className="invalid-feedback">{usernameError}</div>
+                             )}
+                        </div>
                         <button 
-                            onClick={() => setIsPlaying(true)} 
+                            onClick={handleStart} 
                             className="btn btn-primary btn-lg"
                         >
                             Start Challenge
