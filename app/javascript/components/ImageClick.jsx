@@ -1,37 +1,47 @@
-import React, {useState} from "react";
+import React, { useRef } from "react";
 
 function ImageClick({ imageUrl, onImageClick }) {
-    const [coordinates, setCoordinates] = useState({ x: 0, y: 0 });
+    const imgRef = useRef(null);
 
     const handleClick = (event) => {
-        // Coordinates relative to the image element itself
-        const offsetX = event.nativeEvent.offsetX;
-        const offsetY = event.nativeEvent.offsetY;
+        const img = imgRef.current;
+        if (!img) return;
 
-        setCoordinates({ x: offsetX, y: offsetY });
-        console.log('Relative to image:', { x: offsetX, y: offsetY });
-        console.log('Relative to viewport:', { x: clientX, y: clientY });
+        // Get displayed size
+        const displayedWidth = img.clientWidth;
+        const displayedHeight = img.clientHeight;
 
-        // Pass the coordinates to the parent
-        onImageClick(offsetX, offsetY);
+        // Get natural (original) size
+        const naturalWidth = img.naturalWidth;
+        const naturalHeight = img.naturalHeight;
+
+        // Get click position relative to displayed image
+        const clickX = event.nativeEvent.offsetX;
+        const clickY = event.nativeEvent.offsetY;
+
+        // Scale to original image coordinates
+        const scaledX = Math.round((clickX / displayedWidth) * naturalWidth);
+        const scaledY = Math.round((clickY / displayedHeight) * naturalHeight);
+
+        console.log('Click:', { clickX, clickY, scaledX, scaledY, displayedWidth, naturalWidth });
+
+        onImageClick(scaledX, scaledY);
     }
 
     return (
-        <div>
-            <section className="jumbotron jumbotron-fluid text-center"></section>
-                <div className="container py-5">
-                    <img 
-                        src={imageUrl} 
-                        alt="Find Waldo"
-                        onClick={handleClick}
-                        style={{ 
-                            maxWidth: '100%',
-                            maxHeight: '80vh',
-                            cursor: 'crosshair'
-                        }}
-                    />
-                </div>
-            <section />
+        <div className="d-flex justify-content-center">
+            <img 
+                ref={imgRef}
+                src={imageUrl} 
+                alt="Find Waldo"
+                onClick={handleClick}
+                style={{ 
+                    maxWidth: '100%',
+                    maxHeight: '80vh',
+                    cursor: 'crosshair',
+                    display: 'block'
+                }}
+            />
         </div>
     )
 }
